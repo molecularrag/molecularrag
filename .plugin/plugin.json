@@ -1,0 +1,11 @@
+{
+  "name": "molecularrag",
+  "version": "0.1.0",
+  "description": "Read, search and cite your own PDF and EPUB books, with the printed page, figures, tables and formulas.",
+  "author": { "name": "MolecularRAG", "url": "https://molecularrag.com" },
+  "homepage": "https://molecularrag.com",
+  "repository": "https://github.com/molecularrag/molecularrag",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["books", "pdf", "epub", "citations", "study", "mcp"]
+}
