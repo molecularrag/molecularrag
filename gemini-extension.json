@@ -1,0 +1,11 @@
+{
+  "name": "molecularrag",
+  "version": "0.1.1",
+  "description": "Read, search and cite your own PDF and EPUB books, with the printed page next to every answer.",
+  "mcpServers": {
+    "molecularrag": {
+      "type": "http",
+      "url": "https://molecularrag.com/mcp/directory"
+    }
+  }
+}

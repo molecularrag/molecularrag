@@ -18,6 +18,7 @@ https://molecularrag.com/mcp/directory
 ```bash
 claude mcp add --transport http molecularrag https://molecularrag.com/mcp/directory
 codex mcp add molecularrag --url https://molecularrag.com/mcp/directory
+gemini extensions install https://github.com/molecularrag/molecularrag
 ```
 
 Other clients: see [`examples/mcp.json`](examples/mcp.json). Official MCP Registry name:
