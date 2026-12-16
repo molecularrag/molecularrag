@@ -1,0 +1,27 @@
+name: Container image
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .github/workflows/image.yml]
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Build, test and push
+        env:
+          IMAGE: ghcr.io/molecularrag/molecularrag
+          TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^ARG VERSION=//p' Dockerfile)
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker run --privileged --rm tonistiigi/binfmt --install arm64
+          docker buildx create --use
+          docker buildx build --load -t test .
+          docker run --rm test --help
+          docker buildx build --platform linux/amd64,linux/arm64 --push \
+            -t "$IMAGE:$version" -t "$IMAGE:latest" .
