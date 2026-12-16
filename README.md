@@ -58,6 +58,7 @@ answer that starts the job: see [pricing](https://molecularrag.com/pricing).
 | Where | Name |
 |---|---|
 | PyPI | [`molecularrag-cli`](https://pypi.org/project/molecularrag-cli/) |
+| PyPI, plain name | [`molecularrag`](https://pypi.org/project/molecularrag/) |
 | npm | [`@molecularrag/cli`](https://www.npmjs.com/package/@molecularrag/cli) |
 | npm, plain name | [`molecularrag`](https://www.npmjs.com/package/molecularrag) |
 | Container | `ghcr.io/molecularrag/molecularrag` |
