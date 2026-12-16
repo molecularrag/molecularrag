@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molecularrag"
+version = "0.1.1"
+description = "The MolecularRAG command line and Python client, under its plain name. Installs molecularrag-cli."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["molecularrag-cli>=0.1.1"]
+keywords = ["molecularrag", "pdf", "epub", "rag", "mcp", "cli"]
+
+[project.urls]
+Homepage = "https://molecularrag.com"
+Documentation = "https://molecularrag.com/docs/api"
+Source = "https://github.com/molecularrag/molecularrag"
+Support = "https://molecularrag.com/support"
+
+[project.scripts]
+molecularrag = "molrag_cli.cli:main"
+
+[tool.setuptools]
+packages = []
