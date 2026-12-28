@@ -1,0 +1,37 @@
+{
+  "name": "@molecularrag/dsh-plugin",
+  "version": "1.5.26",
+  "description": "Search your PDF and EPUB library with MolecularRAG in DeepSeek Harness and cite the printed page or section.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "MolecularRAG <support@molecularrag.com>",
+  "homepage": "https://molecularrag.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/molecularrag/molecularrag.git",
+    "directory": "packages/dsh-plugin"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "mcp",
+    "pdf",
+    "epub",
+    "citations"
+  ],
+  "type": "module",
+  "main": "./index.js",
+  "icon": "./icon.png",
+  "files": [
+    "index.js",
+    "account.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.png",
+    "skills/study-from-books/SKILL.md",
+    "README.zh.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
