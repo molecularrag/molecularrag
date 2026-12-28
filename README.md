@@ -19,6 +19,7 @@ https://molecularrag.com/mcp/directory
 claude mcp add --transport http molecularrag https://molecularrag.com/mcp/directory
 codex mcp add molecularrag --url https://molecularrag.com/mcp/directory
 gemini extensions install https://github.com/molecularrag/molecularrag
+dsh plugin --profile web add "github:molecularrag/molecularrag#path:/packages/dsh-plugin"
 ```
 
 Other clients: see [`examples/mcp.json`](examples/mcp.json). Official MCP Registry name:
@@ -64,10 +65,12 @@ answer that starts the job: see [pricing](https://molecularrag.com/pricing).
 | Container | `ghcr.io/molecularrag/molecularrag` |
 | Claude plugin | [`molecularrag-claude-plugin`](https://github.com/molecularrag/molecularrag-claude-plugin) |
 | ChatGPT and Codex plugin | [`molecularrag-chatgpt-plugin`](https://github.com/molecularrag/molecularrag-chatgpt-plugin) |
+| DeepSeek Harness plugin | [`@molecularrag/dsh-plugin`](packages/dsh-plugin) · [中文](packages/dsh-plugin/README.zh.md) |
 
 ## Help
 
 [molecularrag.com/support](https://molecularrag.com/support) or support@molecularrag.com.
 
 The examples in this repository and the command line are under the MIT license. The MolecularRAG
-service, name and logo are not covered by it.
+service, name and logo are not covered by it. The DeepSeek Harness plugin has its
+own [license](packages/dsh-plugin/LICENSE).

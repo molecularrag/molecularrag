@@ -1,0 +1,3 @@
+- insert:
+    - id: molecularrag
+      name: '@molecularrag/dsh-plugin'
