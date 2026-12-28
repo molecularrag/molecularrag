@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import test from 'node:test'
 import { apply, inject, name } from './index.js'
 
@@ -52,6 +56,7 @@ test('one hosted server uses the host grant and on-demand loading, even without 
     oauth: { credentialKey: 'mcp-client/molecularrag' },
     toolLoading: 'on-demand',
   }])
+  assert.match(calls.prompts[0].text, /In the Web profile, use Plugins/)
   assert.equal(calls.accounts.length, 0)
   assert.equal(calls.skills.length, 1)
 })
@@ -60,7 +65,7 @@ test('the prompt routes to the exact release body and accounts for unconfirmed d
   const { skills: [skill], prompts: [prompt] } = mount()
   const file = read('./skills/study-from-books/SKILL.md').replaceAll('\r\n', '\n')
   assert.equal(file.match(/^  version: "([^"]+)"$/m)?.[1], pkg.version)
-  assert.equal(skill.content.replaceAll('\r\n', '\n'), file.split('\n---\n')[1].trim())
+  assert.equal(skill.content.replaceAll('\r\n', '\n'), file.slice(file.indexOf('\n---\n') + 5).trim())
   assert.match(skill.content, /rights_confirmed/)
   assert.match(skill.content, /Citing and safety/)
   assert.equal(prompt.order, 42)
@@ -82,4 +87,32 @@ test('the account belongs to this bundle and unloads with its service', () => {
   }
   detach()
   assert.equal(accounts.length, 0)
+})
+
+test('release check detects drift without modifying the packaged files', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'mr-release-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const skill = 'skills/study-from-books/SKILL.md'
+  mkdirSync(join(dir, '.claude-plugin'))
+  mkdirSync(join(dir, 'skills/study-from-books'), { recursive: true })
+  const manifest = { name, version: pkg.version, license: 'Proprietary' }
+  const save = () => writeFileSync(join(dir, '.claude-plugin/plugin.json'), JSON.stringify(manifest))
+  save()
+  writeFileSync(join(dir, '.mcp.json'), JSON.stringify({
+    mcpServers: { molecularrag: { url: 'https://molecularrag.com/mcp/directory' } },
+  }))
+  for (const [file, target] of [[skill, skill], ['LICENSE', 'LICENSE'], ['icon.png', '.claude-plugin/icon.png']]) {
+    writeFileSync(join(dir, target), readFileSync(new URL(file, import.meta.url)))
+  }
+
+  const check = () => execFileSync(process.execPath, [
+    fileURLToPath(new URL('sync.mjs', import.meta.url)), dir, '--check',
+  ], { encoding: 'utf8', stdio: 'pipe' })
+  assert.match(check(), /verified 3 release files/)
+  writeFileSync(join(dir, 'LICENSE'), 'changed')
+  assert.throws(check, /LICENSE differs/)
+  manifest.version = '0.0.0'
+  save()
+  assert.throws(check, /Align the package version/)
+  assert.match(read('LICENSE'), /Proprietary License/)
 })

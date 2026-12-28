@@ -11,7 +11,7 @@ passages, checking figures, and citing printed pages or EPUB sections.
 With DeepSeek Harness and pnpm installed, run this command for the Web profile.
 
 ```sh
-dsh plugin --profile web add 'github:molecularrag/molecularrag#path:/packages/dsh-plugin'
+dsh plugin --profile web add "github:molecularrag/molecularrag#path:/packages/dsh-plugin"
 ```
 
 Restart `dsh web`. Open **Plugins → MolecularRAG → Connect MolecularRAG** and authorize

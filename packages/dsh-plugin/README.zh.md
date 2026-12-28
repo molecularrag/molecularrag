@@ -10,7 +10,7 @@
 安装 DeepSeek Harness 和 pnpm 后，运行以下命令将插件添加到 Web 配置中。
 
 ```sh
-dsh plugin --profile web add 'github:molecularrag/molecularrag#path:/packages/dsh-plugin'
+dsh plugin --profile web add "github:molecularrag/molecularrag#path:/packages/dsh-plugin"
 ```
 
 重启 `dsh web`，打开**插件 → MolecularRAG → 连接 MolecularRAG**，并在浏览器中授权。

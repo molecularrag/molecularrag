@@ -19,7 +19,7 @@ https://molecularrag.com/mcp/directory
 claude mcp add --transport http molecularrag https://molecularrag.com/mcp/directory
 codex mcp add molecularrag --url https://molecularrag.com/mcp/directory
 gemini extensions install https://github.com/molecularrag/molecularrag
-dsh plugin --profile web add 'github:molecularrag/molecularrag#path:/packages/dsh-plugin'
+dsh plugin --profile web add "github:molecularrag/molecularrag#path:/packages/dsh-plugin"
 ```
 
 Other clients: see [`examples/mcp.json`](examples/mcp.json). Official MCP Registry name:
